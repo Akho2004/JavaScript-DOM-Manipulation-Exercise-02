@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dynamic Profile Card</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        #profileCard {
+            background-color: white;
+            padding: 30px;
+            width: 300px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        #profileImage {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            display:block;
+            margin: 0 auto 15px
+        }
+
+        #profileName {
+            color: #222;
+        }
+
+        #profileRole {
+            color: #2196F3;
+            font-weight: bold;
+        }
+
+        #profileBio {
+            color: #555;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0b65b1;
+        }
+
+        .active {
+            border: 3px solid green;
+        }
+
+        .inactive {
+            border: 3px solid red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="profileCard">
+
+        <img
+    src="https://placehold.co/150x150/png"
+    id="profileImage"
+    alt="Profile picture"
+>
+        
+
+        <h2 id="profileName">John Doe</h2>
+
+        <p id="profileRole">Software Developer</p>
+
+        <p id="profileBio">
+            Passionate about coding and learning new technologies.
+        </p>
+
+        <button id="updateNameBtn">Update Name</button>
+
+        <button id="updateRoleBtn">Update Role</button>
+
+        <button id="toggleStatusBtn">
+            Toggle Active Status
+        </button>
+
+        <p id="statusText">Status: Active</p>
+
+    </div>
+
+    <script>
+
+        // Access existing HTML elements
+        const profileName = document.getElementById("profileName");
+        const profileRole = document.getElementById("profileRole");
+        const profileCard = document.getElementById("profileCard");
+
+        const updateNameBtn = document.getElementById("updateNameBtn");
+        const updateRoleBtn = document.getElementById("updateRoleBtn");
+        const toggleStatusBtn = document.getElementById("toggleStatusBtn");
+        const statusText = document.getElementById("statusText");
+
+        // Update profile name
+        updateNameBtn.addEventListener("click", function() {
+            let newName = prompt("Enter your new name:");
+
+            if (newName !== null && newName.trim() !== "") {
+                profileName.textContent = newName;
+            }
+        });
+
+        // Update profile role
+        updateRoleBtn.addEventListener("click", function() {
+            let newRole = prompt("Enter your new role:");
+
+            if (newRole !== null && newRole.trim() !== "") {
+                profileRole.textContent = newRole;
+            }
+        });
+
+        // Toggle active status
+        let isActive = true;
+
+        toggleStatusBtn.addEventListener("click", function() {
+
+            isActive = !isActive;
+
+            if (isActive) {
+                statusText.textContent = "Status: Active";
+                profileCard.classList.remove("inactive");
+                profileCard.classList.add("active");
+            } else {
+                statusText.textContent = "Status: Inactive";
+                profileCard.classList.remove("active");
+                profileCard.classList.add("inactive");
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
+
+
+
